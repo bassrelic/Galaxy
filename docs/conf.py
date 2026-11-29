@@ -10,10 +10,14 @@
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
-import os
 import sys
-sys.path.insert(0, os.path.abspath('.'))
-sys.path.insert(0, os.path.abspath('../src'))
+from pathlib import Path
+
+DOCS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = DOCS_DIR.parent
+
+sys.path.insert(0, str(DOCS_DIR))
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 
 # -- Project information -----------------------------------------------------

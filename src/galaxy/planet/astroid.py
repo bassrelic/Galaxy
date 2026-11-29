@@ -1,6 +1,7 @@
 """This module defines Astroids"""
 from random import gauss
 from galaxy.planet.planet import Planet
+from config import resource_path
 
 class Astroid(Planet):
     """This class defines planets"""
@@ -8,7 +9,7 @@ class Astroid(Planet):
         super().__init__(name, posx, posy)
         self.width = 50
         self.height = 50
-        self.path = "res\\planets\\astroids\\astroid1_base.png"
+        self.path = resource_path("planets", "astroids", "Astroid1_base.png")
         self.set_path()
         diameter = -1
         while diameter <= 0:

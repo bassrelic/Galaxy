@@ -1,5 +1,7 @@
 """This module implements positional information"""
 import pygame
+from config import resource_path
+
 WHITE = (255, 255, 255)
 class UiObject(pygame.sprite.Sprite):
     """This class implements positional information"""
@@ -10,7 +12,7 @@ class UiObject(pygame.sprite.Sprite):
         self.posy = posy
         self.width = 1
         self.height = 1
-        self.path = "res\\ui_elements\\error.png"
+        self.path = resource_path("ui_elements", "error.png")
         self.set_path()
 
     def set_path(self):

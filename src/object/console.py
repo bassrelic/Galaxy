@@ -3,6 +3,7 @@ import pygame
 from galaxy.planet.planet import Planet
 from object.object import Object
 import config
+from config import resource_path
 
 class ConsoleHandling():
     """This Class is used to hold information needed to process console commands"""
@@ -43,7 +44,7 @@ class Console(Object):
         super().__init__(name, posx, posy)
         self.c_h = ConsoleHandling()
         self.name = name
-        self.path = "res\\ui_elements\\dataslate.png"
+        self.path = resource_path("ui_elements", "dataslate.png")
         self.width = pygame.display.get_window_size()[0]
         self.height = 300
         self.set_path()
