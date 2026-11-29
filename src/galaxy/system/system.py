@@ -3,11 +3,12 @@ from galaxy.planet.terrestrical import Terrestrical
 from galaxy.planet.astroid import Astroid
 from galaxy.planet.star import Star
 from object.object import Object
+from config import resource_path
 
 class System(Object):
     """This class defines a System"""
     def __init__(self, name):
-        self.path = "res\\ui_elements\\empty.png"
+        self.path = resource_path("ui_elements", "empty.png")
         self.width = 0
         self.height = 0
         super().__init__(name, 0, 0)

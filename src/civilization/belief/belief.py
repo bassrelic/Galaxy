@@ -2,6 +2,7 @@
 
 from random import random
 import json
+from pathlib import Path
 
 class Belief:
     """This class shall define a belief"""
@@ -12,7 +13,8 @@ class Belief:
     @classmethod
     def gen_random_belief(cls):
         """This method generates a random beief with random intensity"""
-        with open('src\\civilization\\belief\\beliefs.json', encoding="utf-8") as json_file:
+        beliefs_path = Path(__file__).resolve().with_name("beliefs.json")
+        with beliefs_path.open(encoding="utf-8") as json_file:
             data = json.load(json_file)
             #for mayor_key in data.items():
                 #print(mayor_key)

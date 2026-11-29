@@ -2,12 +2,13 @@
 from random import random, gauss, randint
 from galaxy.planet.planet import Planet
 from civilization.civilization_spawner import spawn_civilization
+from config import resource_path
 
 class Terrestrical(Planet):
     """This class defines a terrestrical Planet"""
     def __init__(self, name, posx, posy):
         super().__init__(name, posx, posy)
-        self.path = "res\\planets\\gas\\gasPlanet_0.png"
+        self.path = resource_path("planets", "gas", "gasPlanet_0.png")
         self.width = 100
         self.height = 100
         self.set_path()

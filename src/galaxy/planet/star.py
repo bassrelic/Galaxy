@@ -2,6 +2,7 @@
 
 from random import randint
 from galaxy.planet.planet import Planet
+from config import resource_path
 
 
 class Star(Planet):
@@ -23,7 +24,7 @@ class Star(Planet):
         """Generate path to star image by temperature"""
         temp_ranges = (3427, 4927, 5727, 7227, 9727, 30000, 2000000000)
         path_specific = ('M', 'K', 'G', 'F', 'A', 'B', 'O')
-        path = "res\\planets\\stars\\star_"
+        path = resource_path("planets", "stars", "star_")
         i = 0
         for temprange_upper in temp_ranges:
             if temprange_upper > self.min_temp:

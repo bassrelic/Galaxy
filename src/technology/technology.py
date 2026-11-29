@@ -1,5 +1,8 @@
 """This method defines technologies"""
 import json
+from pathlib import Path
+
+
 class Technology:
     """This class defines technologies"""
     def __init__(self, name):
@@ -12,6 +15,7 @@ class Technology:
     @classmethod
     def get_all_technology_list(cls):
         """This method generates a random beief with random intensity"""
-        with open('src\\technology\\technologies.json', encoding="utf-8") as json_file:
+        technologies_path = Path(__file__).resolve().with_name("technologies.json")
+        with technologies_path.open(encoding="utf-8") as json_file:
             data = json.load(json_file)
         return data
